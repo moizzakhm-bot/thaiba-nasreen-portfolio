@@ -88,4 +88,42 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // Resume PDF modal viewer
+  const resumeModal = document.getElementById("resumeModal");
+  const resumeFrame = document.getElementById("resumeFrame");
+  const closeResumeModal = document.getElementById("closeResumeModal");
+  const openResumeButtons = document.querySelectorAll("[data-open-resume]");
+
+  const openModal = () => {
+    if (!resumeModal) return;
+    if (resumeFrame && !resumeFrame.getAttribute("src")) {
+      resumeFrame.setAttribute("src", resumeFrame.getAttribute("data-src") || "");
+    }
+    resumeModal.classList.add("open");
+    resumeModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeModal = () => {
+    if (!resumeModal) return;
+    resumeModal.classList.remove("open");
+    resumeModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  openResumeButtons.forEach((btn) => btn.addEventListener("click", openModal));
+  if (closeResumeModal) {
+    closeResumeModal.addEventListener("click", closeModal);
+  }
+  if (resumeModal) {
+    resumeModal.addEventListener("click", (e) => {
+      if (e.target === resumeModal) closeModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && resumeModal?.classList.contains("open")) {
+      closeModal();
+    }
+  });
 });
